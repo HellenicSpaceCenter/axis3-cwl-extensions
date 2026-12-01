@@ -48,17 +48,3 @@ stages:
       LIBRARY_TAG: $[ stageDependencies.Versioning.ReadVersion.outputs['SetImageTag.LIBRARY_TAG_OUTPUT'] ]
     jobs:
       - template: templates/towncrier-build.yaml
-
-  - stage: BuildAndPush
-    displayName: "Build and Push Docker Image"
-    dependsOn:
-      - Versioning
-      - Towncrier
-    condition: succeeded()
-    variables:
-      LIBRARY_TAG: $[ stageDependencies.Versioning.ReadVersion.outputs['SetImageTag.LIBRARY_TAG_OUTPUT'] ]
-    jobs:
-      - template: templates/build-and-push.yaml
-        parameters:
-          image_tag: $(LIBRARY_TAG)
-          push: true

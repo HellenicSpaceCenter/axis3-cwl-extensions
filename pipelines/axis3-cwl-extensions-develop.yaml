@@ -43,11 +43,3 @@ stages:
 
               echo "Normal commit → continue"
             displayName: "Gate check"
-
-  - stage: BuildAndPush
-    displayName: "Build Docker Image"
-    jobs:
-      - template: templates/build-and-push.yaml
-        parameters:
-          image_tag: "$(tag)"
-          push: true

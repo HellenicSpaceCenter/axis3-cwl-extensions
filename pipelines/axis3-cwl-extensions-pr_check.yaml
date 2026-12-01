@@ -21,9 +21,3 @@ stages:
     jobs:
       - template: templates/fragment-check.yml
 
-  - stage: Build
-    jobs:
-      - template: templates/build-and-push.yaml
-        parameters:
-          image_tag: "$(tag)"
-          push: false
